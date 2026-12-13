@@ -1,6 +1,14 @@
 # CHANGELOG
 
 
+## v2.0.2 (2026-12-13)
+
+### Performance Improvements
+
+- Read a field's constraints directly, so assigning to an object takes a third of the time
+  ([`d02bef8`](https://github.com/dan1hc/ft3/commit/d02bef8285908b64e9413f50619472759423dea8))
+
+
 ## v2.0.1 (2026-10-07)
 
 ### Bug Fixes
