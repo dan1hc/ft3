@@ -584,10 +584,13 @@ class Field(objs.Object, lib.t.Generic[typ.AnyType]):
 	def constraints(self) -> dict[str, lib.t.Any]:
 		"""Declared constraints beyond type, keyed by field key."""
 
+		# Read directly, never through `get`: every assignment to every
+		# object comes through here, and `get` resolves each key twice
+		# and builds the default it would fall back to.
 		return {
 			key: limit
 			for key in Constants.CONSTRAINT_KEYS
-			if (limit := self.get(key)) is not None
+			if (limit := getattr(self, key, None)) is not None
 		}
 
 	def _enforce(

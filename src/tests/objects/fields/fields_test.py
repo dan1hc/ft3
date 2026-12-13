@@ -291,3 +291,21 @@ class TestFieldValidation(unittest.TestCase):
 		self.assertTrue(
 			self.cls.generic_dict_field == self.cls.generic_dict_field
 		)
+
+	def test_21_constraint_set_later_is_enforced(self):
+		"""Test a constraint set after declaration is the one enforced."""
+
+		field = ft3.Field(name='int_field', default=1, type_=int)
+		self.assertEqual(field.constraints, {})
+		self.assertEqual(field.parse(4, strict=True), 4)
+
+		field.maximum = 3
+		self.assertEqual(field.constraints, {'maximum': 3})
+		self.assertRaises(
+			ft3.objects.exc.ConstraintViolationError,
+			lambda: field.parse(4, strict=True),
+		)
+
+		field['maximum'] = None
+		self.assertEqual(field.constraints, {})
+		self.assertEqual(field.parse(4, strict=True), 4)
